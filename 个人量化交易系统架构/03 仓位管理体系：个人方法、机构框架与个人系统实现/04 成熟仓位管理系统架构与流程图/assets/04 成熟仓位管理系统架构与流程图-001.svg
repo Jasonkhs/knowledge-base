@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2200" viewBox="0 0 1400 2200">
+<defs>
+ <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#52657a"/></marker>
+ <style>
+ .title{font:700 34px Arial,sans-serif;fill:#172b4d}.sub{font:20px Arial,sans-serif;fill:#52657a}
+ .h{font:700 23px Arial,sans-serif;fill:#172b4d}.t{font:18px Arial,sans-serif;fill:#24364b}
+ .small{font:16px Arial,sans-serif;fill:#52657a}.box{fill:#f5f8fc;stroke:#7890aa;stroke-width:2.5;rx:18}
+ .blue{fill:#eaf2ff;stroke:#4776b8}.green{fill:#eaf7ef;stroke:#438b62}.gold{fill:#fff6df;stroke:#c28b25}
+ .red{fill:#fff0ed;stroke:#c65d4b}.dark{fill:#edf0f5;stroke:#53677f}
+ .arrow{stroke:#52657a;stroke-width:3;fill:none;marker-end:url(#arrow)}
+ .dash{stroke:#718096;stroke-width:2.5;stroke-dasharray:9 8;fill:none;marker-end:url(#arrow)}
+ </style>
+</defs>
+<rect width="1400" height="2200" fill="#ffffff"/>
+<text x="700" y="58" text-anchor="middle" class="title">Position Management Engine（PME）工作流程</text>
+<text x="700" y="94" text-anchor="middle" class="sub">单策略 · 多资产 · Crypto Spot + USDT Linear Perpetual · 1h 决策周期</text>
+
+<!-- inputs -->
+<rect x="80" y="140" width="570" height="135" class="box blue"/>
+<text x="365" y="180" text-anchor="middle" class="h">市场与交易数据</text>
+<text x="365" y="218" text-anchor="middle" class="t">1h OHLCV · Mark / Index · Bid / Ask</text>
+<text x="365" y="248" text-anchor="middle" class="t">资金费率 · 交易规则 · Universe</text>
+<rect x="750" y="140" width="570" height="135" class="box blue"/>
+<text x="1035" y="180" text-anchor="middle" class="h">策略与账户状态</text>
+<text x="1035" y="218" text-anchor="middle" class="t">方向 / 置信度 / 入场 / 止损 / 退出信号</text>
+<text x="1035" y="248" text-anchor="middle" class="t">权益 · 现金 · 抵押品 · 持仓 · 保证金 · 回撤</text>
+
+<path d="M365 275 V325 H700 V350" class="arrow"/>
+<path d="M1035 275 V325 H700" class="arrow"/>
+
+<rect x="250" y="350" width="900" height="120" class="box"/>
+<text x="700" y="392" text-anchor="middle" class="h">① 数据校验与时点对齐（Point-in-Time）</text>
+<text x="700" y="430" text-anchor="middle" class="t">检查缺失 / 过期 / 异常；统一 UTC；只使用决策时点已知的数据</text>
+<path d="M700 470 V520" class="arrow"/>
+
+<rect x="250" y="520" width="900" height="150" class="box blue"/>
+<text x="700" y="563" text-anchor="middle" class="h">② 预测与风险建模 Forecasting + Risk Model</text>
+<text x="700" y="602" text-anchor="middle" class="t">预期净收益 μ · 参数不确定性 SE · 协方差 Σ / 因子风险</text>
+<text x="700" y="635" text-anchor="middle" class="t">波动率 · 联合压力情景 · Spot / Perp 底层方向与基差风险</text>
+<path d="M700 670 V720" class="arrow"/>
+
+<rect x="250" y="720" width="900" height="115" class="box gold"/>
+<text x="700" y="763" text-anchor="middle" class="h">③ Full Kelly 理论参考目标</text>
+<text x="700" y="802" text-anchor="middle" class="t">最大化 E[ln(1 + R)]；二阶近似：x_full ≈ Σ⁻¹ μ_net</text>
+<path d="M700 835 V880" class="arrow"/>
+
+<rect x="250" y="880" width="900" height="115" class="box gold"/>
+<text x="700" y="923" text-anchor="middle" class="h">④ Fractional / Half Kelly 缩放</text>
+<text x="700" y="962" text-anchor="middle" class="t">x_fractional = α · x_full；研究基准 α = 0.5（不是直接下单量）</text>
+<path d="M700 995 V1040" class="arrow"/>
+
+<rect x="170" y="1040" width="1060" height="170" class="box gold"/>
+<text x="700" y="1085" text-anchor="middle" class="h">⑤ 组合优化 Portfolio Optimizer</text>
+<text x="700" y="1125" text-anchor="middle" class="t">计入当前持仓与换仓成本；处理相关性、集中度、Net / Gross 敞口</text>
+<text x="700" y="1158" text-anchor="middle" class="t">同时施加波动率、止损预算、ES、杠杆、现金、保证金与流动性约束</text>
+<text x="700" y="1187" text-anchor="middle" class="small">输出：约束后的目标仓位（可能不同于 0.5 × Full Kelly）</text>
+<path d="M700 1210 V1260" class="arrow"/>
+
+<polygon points="700,1260 930,1360 700,1460 470,1360" fill="#fff8e8" stroke="#bd8b2e" stroke-width="3"/>
+<text x="700" y="1352" text-anchor="middle" class="h">⑥ 独立 Risk Validator</text>
+<text x="700" y="1383" text-anchor="middle" class="t">硬性限额是否全部通过？</text>
+
+<!-- yes path -->
+<path d="M700 1460 V1515" class="arrow"/>
+<text x="725" y="1495" class="small">通过</text>
+<rect x="250" y="1515" width="900" height="120" class="box green"/>
+<text x="700" y="1558" text-anchor="middle" class="h">⑦ Sizing：换算成 Spot / Perp 可执行数量</text>
+<text x="700" y="1598" text-anchor="middle" class="t">现金 / 保证金 · 合约乘数 · Tick / Lot · 最小名义金额 · 市场深度</text>
+<path d="M700 1635 V1685" class="arrow"/>
+<rect x="250" y="1685" width="900" height="105" class="box green"/>
+<text x="700" y="1727" text-anchor="middle" class="h">⑧ Execution / OMS：订单执行</text>
+<text x="700" y="1765" text-anchor="middle" class="t">下单 / 撤单 / 部分成交 / Reduce-only / 幂等与订单状态核对</text>
+<path d="M700 1790 V1840" class="arrow"/>
+<rect x="250" y="1840" width="900" height="120" class="box blue"/>
+<text x="700" y="1883" text-anchor="middle" class="h">⑨ Ledger：真实成交与现金流账本</text>
+<text x="700" y="1923" text-anchor="middle" class="t">实际成交仓位 · 价格 P&amp;L · 手续费 · 滑点 · 资金费率</text>
+
+<!-- no path -->
+<path d="M470 1360 H130 V1510" class="arrow"/>
+<text x="145" y="1335" class="small">不通过</text>
+<rect x="40" y="1510" width="180" height="220" class="box red"/>
+<text x="130" y="1550" text-anchor="middle" class="h">拒绝 / 降级</text>
+<text x="130" y="1590" text-anchor="middle" class="small">禁止新增风险</text>
+<text x="130" y="1620" text-anchor="middle" class="small">缩量 / 降仓</text>
+<text x="130" y="1650" text-anchor="middle" class="small">记录 Risk Event</text>
+<text x="130" y="1680" text-anchor="middle" class="small">必要时 HALT</text>
+<path d="M130 1730 V1990 H250" class="dash"/>
+
+<!-- controller veto -->
+<rect x="1180" y="1510" width="180" height="220" class="box red"/>
+<text x="1270" y="1550" text-anchor="middle" class="h">Risk Controller</text>
+<text x="1270" y="1590" text-anchor="middle" class="small">独立否决权</text>
+<text x="1270" y="1620" text-anchor="middle" class="small">异常时拦截</text>
+<text x="1270" y="1650" text-anchor="middle" class="small">撤销开仓单</text>
+<text x="1270" y="1680" text-anchor="middle" class="small">允许安全减仓</text>
+<path d="M1180 1620 H1150" class="dash"/>
+<path d="M1270 1730 V1745 H1150 V1740" class="dash"/>
+
+<!-- feedback loop -->
+<path d="M700 1960 V2020 H1320 V560 H1150" class="dash"/>
+<text x="1020" y="2007" text-anchor="middle" class="small">真实账本更新权益 / 回撤 / 风险状态，反馈到下一轮账户与风险估计</text>
+<rect x="250" y="2050" width="900" height="105" class="box dark"/>
+<text x="700" y="2092" text-anchor="middle" class="h">⑩ Monitoring &amp; Replay：监控、告警、审计与可复现回放</text>
+<text x="700" y="2130" text-anchor="middle" class="t">更新净值与风险状态 → 等待下一根 1h K 线 → 开始下一轮决策</text>
+<path d="M250 2102 H25 V595 H250" class="dash"/>
+<text x="40" y="1975" class="small" transform="rotate(-90 40 1975)">下一小时循环</text>
+</svg>
